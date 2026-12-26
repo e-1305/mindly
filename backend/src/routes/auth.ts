@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import { v4 as uuid } from "uuid";
 import { GetCommand, PutCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
 import { db, TABLES } from "../lib/db";
-import { signToken } from "../lib/auth";
+import { DEMO_MODE, signToken } from "../lib/auth";
 import { z } from "zod";
 
 const router = Router();
@@ -48,8 +48,12 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// Seed / register (dev only)
+// Seed / register: demo only, because the caller chooses the role.
 router.post("/register", async (req, res) => {
+  if (!DEMO_MODE) {
+    res.status(404).json({ error: "Not found" });
+    return;
+  }
   const { name, email, password, role, teamId } = req.body;
   const id = uuid();
   const passwordHash = await bcrypt.hash(password, 10);

@@ -14,6 +14,9 @@ if (!getApps().length) {
   }
 }
 
+/** Local demo only: anyone can pick a role. Must stay off on any public server. */
+export const DEMO_MODE = process.env.DEMO_MODE === "true";
+
 export interface AuthUser {
   userId: string;
   role: "employee" | "manager" | "hr";
@@ -30,8 +33,8 @@ export const requireAuth = async (req: Request, res: Response, next: NextFunctio
 
   const token = header.slice(7);
 
-  // Demo token bypass for local dev — role comes from query param or defaults to manager
-  if (token === "demo-token") {
+  // Demo token bypass, off unless DEMO_MODE=true — role comes from query param or defaults to manager
+  if (DEMO_MODE && token === "demo-token") {
     // Read role hint from a custom header set by the frontend
     const roleHint = (req.headers["x-demo-role"] as string) ?? "manager";
     const role = ["manager", "hr", "employee"].includes(roleHint) ? roleHint : "manager";

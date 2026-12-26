@@ -1,6 +1,6 @@
 /**
  * RAG knowledge base — scientific grounding for Mindly's AI advisor.
- * Sourced from:
+ * Short notes in our own words on ideas from:
  *   - Zaki et al. (2009) "The neural bases of empathic accuracy" PNAS
  *   - Rehmatullah & Ickes, "Research Methods for the Study of Personal Relationships"
  */
@@ -10,49 +10,30 @@ export const RAG_DOCUMENTS = [
     id: "zaki-2009-empathic-accuracy",
     title: "The neural bases of empathic accuracy (Zaki et al., 2009)",
     content: `
-Empathic accuracy (EA) is defined as the match between a perceiver's judgment of what a target was feeling and the report that target provided of what they were actually feeling.
+What it studied: how closely an observer's reading of someone's feelings matches what that person reports feeling.
 
-Key finding: Empathically accurate judgments depended on (i) structures within the human mirror neuron system thought to be involved in shared sensorimotor representations, and (ii) regions implicated in mental state attribution — the superior temporal sulcus and medial prefrontal cortex.
+Result: observers' ratings correlated only moderately with the other person's own ratings (average r of about 0.46). Good reading of others was linked to two kinds of brain activity at once: one tied to sharing the other person's experience, one tied to reasoning about their mental state.
 
-Practical implication: Accurate understanding of others' emotional states is not purely intuitive — it requires both shared emotional resonance AND explicit cognitive inference. Managers who only rely on gut feeling may systematically misread their team's emotional state.
+What Mindly takes from it: gut feeling alone is a weak guide to how a team is doing. Regular, structured self-reports give a more direct signal than informal observation.
 
-The gap between perception and reality: Perceivers were only moderately accurate at inferring target affect (mean r = 0.46), meaning even well-intentioned observers miss nearly half of what others are actually feeling. This supports the need for structured, regular check-in tools rather than relying on informal observation.
-
-Individual differences: Perceivers high in trait emotional empathy may more heavily recruit shared sensorimotor representations. However, across individuals, concurrent activation of both systems (mirror neuron + mental state attribution) supports accurate interpersonal judgment — suggesting that both emotional attunement and deliberate reflection are needed.
-
-Autism spectrum relevance: Individuals with social cognitive deficits often perform well on simplified tasks but fail in real-world interactions. This suggests that surface-level "how is the team doing?" assessments may miss deeper signals — structured daily check-ins capture what casual observation cannot.
-
-Naturalistic vs simplified tasks: The neural bases of social cognition have until now been studied using relatively simplified stimuli that rarely approximate the types of complex, dynamic, and contextually-embedded social cues encountered in the real world. Daily check-in data provides a more naturalistic, longitudinal signal than one-off surveys.
+Limit: this was a lab study of individuals watching videos, not of managers and teams. Applying it to the workplace is our interpretation.
     `.trim(),
   },
   {
     id: "rehmatullah-ickes-methods",
     title: "Research Methods for the Study of Personal Relationships (Rehmatullah & Ickes)",
     content: `
-The trade-off problem in measuring team wellbeing: Every research method has limitations. Self-report methods (like daily check-ins) are the most efficient way to access subjective states, but retrospective reports can be biased. Behavior-proximal reporting — asking people how they feel close to the moment — minimizes distortion. This is why daily check-ins are more reliable than weekly or monthly surveys.
+What it covers: the strengths and weaknesses of the main ways to study how people relate to each other.
 
-Self-report advantages:
-1. Self-reports are relatively easy, efficient, and inexpensive to obtain.
-2. Self-reports represent the only way researchers currently have to access purely subjective events.
-3. Self-reports enable researchers to obtain reports of certain overt behaviors that are typically private and may remain inaccessible otherwise.
+Self-reports: cheap, quick, and the only direct access to what someone feels. Their weak point is memory: people tend to recall past feelings in the light of how they feel now.
 
-Memory bias in retrospective reports: McFarland and Ross (1987) found that participants who became more negative about themselves recalled their past ratings as being more negative. This means asking employees "how have you been feeling this month?" will yield distorted data. Daily check-ins avoid this by capturing state at the moment.
+Diaries and repeated measures: asking close to the moment, over time, reduces that memory problem and shows change rather than a single snapshot. This is why Mindly asks daily instead of once a quarter.
 
-Diary method: The diary method is an excellent way to track individuals over time. Kirchler (1988) found that marital happiness was inversely related to the frequency of conflict but positively correlated with the frequency, positivity, and effectiveness of interaction. The same principle applies to team dynamics — frequent, positive micro-interactions predict team health.
+Sampling: results from a few volunteers do not describe a whole group. Do not generalise from the most vocal people in a team.
 
-Interaction record studies: Interaction records require participants to record both objective facts about their daily social interactions and the subjective experiences that accompany these interactions. Mindly's check-in is a structured interaction record applied to the workplace.
+Combining methods: scores are a starting point. When a team signal looks worrying, follow up with open conversations.
 
-Individual vs dyad-level analysis: The marital dyad is a dynamic interpersonal system in which thoughts, feelings, and behavior are interdependent rather than independent. The same is true of teams. Individual scores matter, but the pattern across the team — who is struggling while others thrive — reveals systemic issues that individual data alone cannot.
-
-Longitudinal analysis: Longitudinal designs allow participants to reveal their attitudes, feelings, and behaviors at specific times across multiple assessments. The primary advantage is prospective (not retrospective) focus. Mindly's streak data and trend charts operationalize this principle.
-
-Convenience vs representative samples: Sears (1986) warned that college student samples may not generalize. Similarly, managers should be cautious about generalizing from the most vocal team members. Structured check-ins from all team members provide a more representative signal.
-
-The integrated approach: The unstructured dyadic interaction paradigm combines observational data with self-report and peer-report methods. For managers, this means combining Mindly's quantitative check-in data with qualitative 1:1 conversations for a fuller picture.
-
-Studying the dark side: Stress, overload, and burnout are forms of "dark side" relationship dynamics. Researchers recommend face-to-face interview techniques as a complement to self-report when studying sensitive states. When Mindly flags an at-risk employee, a 1:1 conversation is the recommended follow-up — not just data monitoring.
-
-Cross-cultural considerations: Self-report instruments must be presented as comparable yet culture-specific. In diverse teams, managers should be aware that emotional expression norms vary across cultures, and low scores may reflect cultural display rules rather than actual distress.
+Culture: norms for expressing emotion differ, so a low score does not always mean the same thing.
     `.trim(),
   },
   {
