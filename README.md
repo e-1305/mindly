@@ -1,6 +1,6 @@
 # mindly
 
-> Daily mental check-in app for HR teams — making the invisible visible.
+> Daily mental check-in app for HR teams — making the invisible visible. Built as a hackathon MVP.
 
 ## What it does
 
@@ -34,13 +34,14 @@ docker-compose up -d
 
 # 2. Backend
 cd backend
-cp .env.example .env   # already filled if you have AWS creds
+cp .env.example .env   # defaults for local DynamoDB; add AWS credentials for the AI advisor
 npm install
 npm run seed           # creates DynamoDB tables + demo users
 npm run dev            # API on :3001
 
 # 3. Frontend (new terminal)
 cd frontend
+cp .env.example .env   # placeholder Firebase values are enough for the demo buttons
 npm install
 npm run dev            # app on :5173
 ```
@@ -57,7 +58,7 @@ Open http://localhost:5173 and use the demo buttons on the login screen.
 
 ## AWS setup
 
-The `.env` is pre-filled with workshop credentials. When they expire, replace:
+No credentials are included in this repo. To use Bedrock or a real DynamoDB, add yours to `backend/.env`:
 
 ```env
 AWS_ACCESS_KEY_ID=...
@@ -68,6 +69,8 @@ AWS_SESSION_TOKEN=...
 Enable Claude 3 Haiku in AWS Console → Bedrock → Model access (us-west-2).
 
 ## Deploy to AWS
+
+> **Demo only.** The backend accepts a shared `demo-token` that lets anyone pick a role. Remove that bypass in `backend/src/lib/auth.ts` before using real employee data.
 
 ```bash
 cd infrastructure
